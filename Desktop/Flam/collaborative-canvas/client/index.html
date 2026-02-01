@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Collaborative Canvas</h1>
+      <div class="header-meta">
+        <label>Name: <input type="text" id="user-name" placeholder="Your name" maxlength="20" /></label>
+        <span id="status" class="status">Connecting…</span>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <section class="toolbar" id="toolbar">
+        <h3>Tools</h3>
+        <div class="tool-row">
+          <button type="button" id="tool-brush" class="tool-btn active" title="Brush">Brush</button>
+          <button type="button" id="tool-eraser" class="tool-btn" title="Eraser">Eraser</button>
+        </div>
+        <div class="tool-row">
+          <label>Color <input type="color" id="color" value="#000000" /></label>
+        </div>
+        <div class="tool-row">
+          <label>Width <input type="range" id="width" min="1" max="50" value="4" /> <span id="width-value">4</span></label>
+        </div>
+        <div class="tool-row actions">
+          <button type="button" id="undo-btn" class="tool-btn">Undo</button>
+          <button type="button" id="redo-btn" class="tool-btn">Redo</button>
+        </div>
+      </section>
+      <section class="users-panel">
+        <h3>Online</h3>
+        <ul id="user-list" class="user-list"></ul>
+      </section>
+    </aside>
+
+    <main class="canvas-wrap">
+      <div id="cursors" class="cursors" aria-hidden="true"></div>
+      <canvas id="draw-canvas"></canvas>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="canvas.js"></script>
+  <script src="websocket.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
